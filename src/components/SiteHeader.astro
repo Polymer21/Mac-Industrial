@@ -1,0 +1,28 @@
+---
+import { Picture } from "astro:assets";
+import logo from "../assets/logo-th.png";
+import { phoneDisplay, phoneHref } from "../data/site";
+---
+
+<header class="site-header" id="top">
+  <a class="brand" href="#top">
+    <Picture
+      src={logo}
+      formats={["avif", "webp"]}
+      fallbackFormat="png"
+      alt=""
+      width={76}
+      height={50}
+      densities={[1, 2, 3]}
+      class="brand-logo"
+    />
+    <span class="wordmark">TIM HOYT</span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="call-link" href={phoneHref}>Call {phoneDisplay}</a>
+</header>

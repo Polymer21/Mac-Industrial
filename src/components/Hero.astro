@@ -1,0 +1,69 @@
+---
+import { Picture } from "astro:assets";
+import shop from "../assets/shop-hero.jpeg";
+import { email, emailHref, phoneDisplay, phoneHref } from "../data/site";
+
+const facts = [
+  { label: "Based in", value: "Kaysville, Utah" },
+  { label: "Serving", value: "Northern Utah" },
+  { label: "Call", value: phoneDisplay, href: phoneHref },
+  { label: "Email", value: email, href: emailHref },
+];
+---
+
+<section class="hero" aria-labelledby="hero-name">
+  <div class="hero-copy">
+    <p class="chip">
+      <svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M20 10C20 16 12 22 12 22C12 22 4 16 4 10C4 7.87827 4.84285 5.84344 6.34315 4.34315C7.84344 2.84285 9.87827 2 12 2C14.1217 2 16.1566 2.84285 17.6569 4.34315C19.1571 5.84344 20 7.87827 20 10Z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path
+          d="M15 10C15 11.6569 13.6569 13 12 13C10.3431 13 9 11.6569 9 10C9 8.34315 10.3431 7 12 7C13.6569 7 15 8.34315 15 10Z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+      Kaysville, Utah · Northern Utah
+    </p>
+    <div class="hero-title">
+      <h1 class="display" id="hero-name">Tim Hoyt</h1>
+      <p class="tagline">Industrial Maintenance Contractor</p>
+    </div>
+    <p class="poster">
+      <span class="poster-accent">Keep your shop running.</span>
+      <span>Fix it right the first time.</span>
+    </p>
+    <div class="facts-row">
+      <dl class="fact-box">
+        {
+          facts.map((fact) => (
+            <div class="fact">
+              <dt>{fact.label}</dt>
+              <dd>
+                {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <a class="btn btn-primary" href="#contact">Request service</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <Picture
+      src={shop}
+      formats={["avif", "webp"]}
+      fallbackFormat="jpg"
+      alt="Illustrated machine shop with an overhead crane, arched windows, and light across the floor"
+      widths={[342, 460, 684, 920, 1000]}
+      sizes="(max-width: 760px) 88vw, 32vw"
+      quality={75}
+      priority
+    />
+  </div>
+</section>

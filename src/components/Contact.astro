@@ -1,0 +1,73 @@
+---
+import { email, emailHref, phoneDisplay, phoneHref } from "../data/site";
+
+const facts = [
+  { label: "Phone", value: phoneDisplay, href: phoneHref },
+  { label: "Email", value: email, href: emailHref },
+  { label: "Area", value: "Serving Kaysville and Northern Utah" },
+];
+---
+
+<section class="band band-section band-center" id="contact" aria-labelledby="contact-title">
+  <div class="contact-head">
+    <h2 class="section-title" id="contact-title">Got a machine down?</h2>
+    <p class="contact-lead">
+      Call or send a quick note about the equipment and the problem. I'll get back to you the same day.
+    </p>
+  </div>
+  <dl class="details column">
+    {
+      facts.map((fact) => (
+        <div class="detail">
+          <dt>{fact.label}</dt>
+          <dd>{fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <form
+    class="form-card column"
+    id="service-request"
+    action={emailHref}
+    method="post"
+    enctype="text/plain"
+  >
+    <div class="field">
+      <label class="field-label" for="request-name">Name</label>
+      <input id="request-name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+    </div>
+    <div class="field">
+      <label class="field-label" for="request-company">Company</label>
+      <input
+        id="request-company"
+        name="company"
+        type="text"
+        autocomplete="organization"
+        placeholder="Company name"
+      />
+    </div>
+    <div class="field">
+      <label class="field-label" for="request-contact">Phone or email</label>
+      <input
+        id="request-contact"
+        name="contact"
+        type="text"
+        autocomplete="on"
+        placeholder="Best way to reach you"
+        required
+      />
+    </div>
+    <div class="field">
+      <label class="field-label" for="request-message">What's going on?</label>
+      <textarea
+        id="request-message"
+        name="message"
+        placeholder="The equipment and the problem"
+        required></textarea>
+    </div>
+    <button class="btn btn-primary btn-block" type="submit">Send request</button>
+    <p class="form-note">
+      Prefer to talk? Call <a href={phoneHref}>{phoneDisplay}</a>.
+    </p>
+  </form>
+</section>
