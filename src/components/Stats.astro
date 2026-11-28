@@ -1,0 +1,17 @@
+---
+import { stats } from "../data/site";
+---
+
+<section class="band glance" id="glance" aria-labelledby="glance-title">
+  <h2 class="section-title" id="glance-title">At a glance</h2>
+  <ul class="stats">
+    {
+      stats.map((stat) => (
+        <li class="stat">
+          <p class="stat-value">{stat.value}</p>
+          <p class="stat-label">{stat.label}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,31 @@
+---
+import { serviceDetails, services } from "../data/site";
+---
+
+<section class="band" id="services" aria-labelledby="services-title">
+  <h2 class="section-title" id="services-title">Services</h2>
+  <p class="prose">
+    Contract and on-call maintenance for the equipment that keeps production moving.
+  </p>
+  <div class="services">
+    {
+      services.map((service) => (
+        <article class="service">
+          <p class="service-num">{service.number}</p>
+          <h3 class="service-title">{service.title}</h3>
+          <p class="prose">{service.body}</p>
+        </article>
+      ))
+    }
+  </div>
+  <dl class="details">
+    {
+      serviceDetails.map((row) => (
+        <div class="detail">
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

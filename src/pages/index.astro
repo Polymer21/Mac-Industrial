@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import WorkGallery from "../components/WorkGallery.astro";
+import About from "../components/About.astro";
+import Stats from "../components/Stats.astro";
+import Contact from "../components/Contact.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import StickyBar from "../components/StickyBar.astro";
+---
+
+<Base
+  title="Tim Hoyt – Industrial Maintenance Contractor"
+  description="Industrial maintenance contractor in Kaysville and Northern Utah. Machine repair, electrical troubleshooting, compressed air, cranes, and on-call coverage."
+>
+  <SiteHeader />
+  <main id="main">
+    <Hero />
+    <Services />
+    <WorkGallery />
+    <About />
+    <Stats />
+    <Contact />
+  </main>
+  <SiteFooter />
+  <StickyBar />
+  <script>
+    import "../scripts/site.ts";
+  </script>
+</Base>
