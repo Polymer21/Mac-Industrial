@@ -7,6 +7,9 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+// Astro sets BASE_URL from `base` without a trailing slash when trailingSlash is "ignore".
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+const publicUrl = (path: string) => `${baseUrl}/${path.replace(/^\//, "")}`;
 ---
 
 <!doctype html>
@@ -17,8 +20,8 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#141416" />
-    <link rel="stylesheet" href="/fonts/fonts.css" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="stylesheet" href={publicUrl("fonts/fonts.css")} />
+    <link rel="icon" href={publicUrl("favicon.png")} type="image/png" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

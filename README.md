@@ -2,7 +2,7 @@
 
 Static landing page for Tim Hoyt, industrial maintenance contractor in Kaysville, Utah.
 
-Astro, static output, ready for Vercel. Colors come from `data-palette="hoyt-industrial"` in `src/styles/global.css` (the same custom-property and `--d` space scale used on [sideBiteSites](https://github.com/Polymer21/sideBiteSites)). No production deploy or domain is configured.
+Astro, static output. A push to `main` deploys to GitHub Pages at [https://polymer21.github.io/Mac-Industrial/](https://polymer21.github.io/Mac-Industrial/). No custom domain yet. Colors come from `data-palette="hoyt-industrial"` in `src/styles/global.css`.
 
 ```bash
 npm install

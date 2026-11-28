@@ -1,13 +1,13 @@
 import { defineConfig } from "astro/config";
-import vercel from "@astrojs/vercel";
 
 /**
- * Pages prerender to static HTML. Same Astro 5 + Vercel adapter setup as
- * Polymer21/sideBiteSites. No serverless routes in this brochure.
+ * GitHub Pages project site. No custom domain yet, so the site root is the
+ * repository path under polymer21.github.io.
  */
 export default defineConfig({
+  site: "https://polymer21.github.io",
+  base: "/Mac-Industrial",
   output: "static",
-  adapter: vercel(),
   build: {
     format: "directory",
   },
